@@ -1,0 +1,24 @@
+plugins {
+    id 'java'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.0'
+}
+
+tasks.run(type: JavaExec) {
+    mainClass = 'Main'
+    classpath = sourceSets.main.runtimeClasspath
+}
+
+tasks.clean {
+    delete 'build'
+}
+
+tasks.test {
+    useJUnitPlatform()
+}
