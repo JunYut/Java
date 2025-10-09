@@ -1,3 +1,5 @@
+package btc;
+
 public class Main {
     public static void main(String[] argv) {
         if (argv.length != 1)
@@ -7,7 +9,7 @@ public class Main {
         }
 
         try {
-            
+
         } catch (Exception e) {
             // TODO: handle exception
         }

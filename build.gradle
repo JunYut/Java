@@ -10,8 +10,8 @@ dependencies {
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.0'
 }
 
-tasks.run(type: JavaExec) {
-    mainClass = 'Main'
+tasks.register('run', JavaExec) {
+    mainClass = 'btc.Main'
     classpath = sourceSets.main.runtimeClasspath
 }
 

@@ -1,9 +1,11 @@
+package btc;
+
 public class Date {
-    private int year;
-    private int month;
-    private int day;
-    private String raw;
-    boolean valid;
+    public int year;
+    public int month;
+    public int day;
+    public String raw;
+    public boolean valid;
 
     public Date(String str) {
         raw = str;
