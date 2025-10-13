@@ -7,11 +7,10 @@ public class Main {
             System.out.println("Usage: java -cp build Main {input-file}");
             return;
         }
-
         try {
-
+            Database exchangeRates = new Database("src/main/resources/data.csv");
         } catch (Exception e) {
-            // TODO: handle exception
+            System.err.println(e);
         }
     }
 }
