@@ -2,13 +2,13 @@ package btc;
 
 import java.util.TreeMap;
 import java.util.Collections;
-import java.util.Map;
+import java.util.NavigableMap;
 import java.time.LocalDate;
 import java.util.Scanner;
 import java.io.File;
 
 public class Database {
-    private Map<LocalDate, Float> records;
+    private TreeMap<LocalDate, Float> records;
 
     public Database(String path) {
         records = new TreeMap<>();
@@ -28,7 +28,7 @@ public class Database {
         }
     }
 
-    public Map<LocalDate, Float> getRecords () {
-        return Collections.unmodifiableMap(records);
+    public NavigableMap<LocalDate, Float> getRecords () {
+        return Collections.unmodifiableNavigableMap(records);
     }
 }

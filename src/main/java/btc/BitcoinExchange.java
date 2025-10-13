@@ -4,12 +4,12 @@ import java.io.File;
 import java.time.LocalDate;
 import java.util.Map;
 import java.util.Scanner;
-import java.util.TreeMap;
+import java.util.NavigableMap;
 
 public class BitcoinExchange {
 	public static void bitcoinExchange(String priceDb, Database exchangeRateDb) {
 		File prices = new File(priceDb);
-		Map<LocalDate, Float> exchangeRates = exchangeRateDb.getRecords();
+		NavigableMap<LocalDate, Float> exchangeRates = exchangeRateDb.getRecords();
 
 		try (Scanner sc = new Scanner(prices)) {
 			sc.nextLine();
@@ -22,10 +22,9 @@ public class BitcoinExchange {
 				}
 
 				LocalDate date = parseDate(line.substring(0, pos).trim());
-				TreeMap<LocalDate, Float> map = new TreeMap<>(exchangeRates);
 				if (date == null)
 					continue;
-				if (date.isBefore(map.firstKey()) || date.isAfter(map.lastKey())) {
+				if (date.isBefore(exchangeRates.firstKey()) || date.isAfter(exchangeRates.lastKey())) {
 					System.err.println("Error: bad input => " + date);
 					continue;
 				}
@@ -47,9 +46,8 @@ public class BitcoinExchange {
 		}
 	}
 
-	public static Float getExchangeRate(LocalDate date, Map<LocalDate, Float> exchangeRates) {
-		TreeMap<LocalDate, Float> map = new TreeMap<>(exchangeRates);
-		Map.Entry<LocalDate, Float> entry = map.floorEntry(date);
+	public static Float getExchangeRate(LocalDate date, NavigableMap<LocalDate, Float> exchangeRates) {
+		Map.Entry<LocalDate, Float> entry = exchangeRates.floorEntry(date);
 
 		if (entry == null)
 			return null;
