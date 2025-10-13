@@ -9,7 +9,9 @@ public class Main {
         }
         try {
             Database exchangeRates = new Database("src/main/resources/data.csv");
-        } catch (Exception e) {
+            BitcoinExchange.bitcoinExchange(argv[0], exchangeRates);
+        }
+        catch (Exception e) {
             System.err.println(e);
         }
     }
